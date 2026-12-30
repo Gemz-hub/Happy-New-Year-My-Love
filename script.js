@@ -77,7 +77,8 @@ const LETTER_CONFIG = {
     locketLeft: "./IMG_20260218_154140_352 - Copy.jpg",
     locketRight: "./IMG_20260218_154140_493.jpg",
     memPhoto1: "./photo1.jpg",
-    memPhoto2: "./photo2.jpg"
+    memPhoto2: "./photo2.jpg",
+    stampPhoto: "./IMG_20250322_130046_475.jpg"
   },
 
   // Optional Monogram Initials for Locket / Oval Frame when no photo URL is set
@@ -402,6 +403,7 @@ const PeonyArt = (function () {
   const receiptList = document.getElementById("receiptList");
   const memPhoto1 = document.getElementById("memPhoto1");
   const memPhoto2 = document.getElementById("memPhoto2");
+  const stampPhoto = document.getElementById("stampPhoto");
   const finaleHeadline = document.getElementById("finaleHeadline");
   const locketPhotoLeft = document.getElementById("locketPhotoLeft");
   const locketPhotoRight = document.getElementById("locketPhotoRight");
@@ -648,6 +650,7 @@ const PeonyArt = (function () {
 
     applyPhoto(memPhoto1, LETTER_CONFIG.photos.memPhoto1, "♡");
     applyPhoto(memPhoto2, LETTER_CONFIG.photos.memPhoto2, "✿");
+    applyPhoto(stampPhoto, LETTER_CONFIG.photos.stampPhoto, "");
     applyPhoto(locketPhotoLeft, LETTER_CONFIG.photos.locketLeft, LETTER_CONFIG.monogramLeft);
     applyPhoto(locketPhotoRight, LETTER_CONFIG.photos.locketRight, LETTER_CONFIG.monogramRight);
 

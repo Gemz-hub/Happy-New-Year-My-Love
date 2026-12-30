@@ -2106,7 +2106,15 @@ button:focus-visible,
   box-shadow: 0 12px 24px -12px rgba(102, 34, 52, 0.28);
 }
 
-.peony-slot--stamp { width: 92%; }
+.stamp-card__photo {
+  width: 100%;
+  aspect-ratio: 0.8;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+  background-color: #f9dfe5;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+}
 
 .stamp-card__mark {
   font-size: 0.7rem;
