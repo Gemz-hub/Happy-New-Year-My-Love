@@ -57,7 +57,7 @@ const LETTER_CONFIG = {
   postscript: "P.S. I smiled the whole time making this for you.",
 
   // Scene 4: Keepsake Locket Finale
-  finaleHeadline: "Happy New Year\nOnce Again",
+  finaleHeadline: "Happy New Year\nOnce Again My Bebiii",
   finaleQuote: "Every chapter with you is my favorite one to keep.",
   receiptTitle: "OUR MOMENTS",
   receiptSubtitle: "EDITION 2026",
