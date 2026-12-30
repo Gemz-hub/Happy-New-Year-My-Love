@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="An interactive Pink Floral Peony digital love letter &amp; New Year keepsake experience." />
+  <meta name="theme-color" content="#FADADD" />
+  <title>Happy New Year — For My Favorite Person</title>
+
+  <!-- Google Fonts: Romantic Script + Natural Handwriting + Heirloom Editorial Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-scene="hero">
+  <!-- Soft Pastel Curtain & Ambient Lighting Background -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="curtain-folds"></div>
+    <div class="light-beam light-beam--left"></div>
+    <div class="light-beam light-beam--right"></div>
+    <div class="particles-layer" id="particlesLayer"></div>
+    <div class="burst-layer" id="burstLayer"></div>
+  </div>
+
+  <!-- Scattered Floral Garden Layer (background flowers) -->
+  <div class="garden-layer" id="gardenLayer" aria-hidden="true"></div>
+
+  <!-- Dreamy White Soft-Flash Transition Veil (matches reference scene wipes) -->
+  <div class="flash-veil" id="flashVeil" aria-hidden="true"></div>
+
+  <!-- Subtle Chapter Navigation Pearls (top-left) -->
+  <nav class="chapter-dots" aria-label="Story chapters">
+    <button type="button" class="chapter-dot" data-go-scene="hero" aria-label="Chapter 1: Opening" aria-current="step"></button>
+    <button type="button" class="chapter-dot" data-go-scene="choose" aria-label="Chapter 2: Four Envelopes"></button>
+    <button type="button" class="chapter-dot" data-go-scene="letter" aria-label="Chapter 3: Love Letter"></button>
+    <button type="button" class="chapter-dot" data-go-scene="finale" aria-label="Chapter 4: Keepsake Finale"></button>
+  </nav>
+
+  <!-- Background Music Toggle (OFF by default) -->
+  <button
+    type="button"
+    id="musicToggle"
+    class="music-toggle"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+    title="Background music (off)"
+  >
+    <span class="music-toggle__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="music-toggle__slash"></span>
+    </span>
+    <span class="music-toggle__bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="music-toggle__label" id="musicLabel">Music Off</span>
+  </button>
+
+  <!-- Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========================================================================
+       SCENE 1: OPENING HERO REVEAL
+       Matches reference 0:00–0:03: glowing heart curtain, central envelope,
+       peony cradle, sweeping "Happy / New Year" script & subtitle
+       ======================================================================== -->
+  <section class="scene scene--hero is-active" id="sceneHero" aria-label="Opening greeting">
+    <div class="hero-stage">
+      <!-- Corner Peony Garlands -->
+      <div class="peony-slot peony-slot--hero-tl" data-peony="corner" aria-hidden="true"></div>
+      <div class="peony-slot peony-slot--hero-br" data-peony="corner" aria-hidden="true"></div>
+
+      <!-- Centered two-line New Year greeting -->
+      <div class="hero-title-group">
+        <span class="hero-word hero-word--left" id="heroLine1">Happy</span>
+        <span class="hero-word hero-word--right" id="heroLine2">New Year</span>
+      </div>
+
+      <!-- Central Floating Envelope Cradled in Lush Pink Peonies -->
+      <div class="hero-envelope-wrap">
+        <div class="peony-slot peony-slot--hero-cradle" data-peony="bouquet" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="envelope envelope--hero"
+          id="heroEnvelopeBtn"
+          aria-label="Open your letter to begin"
+        >
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="envelope__liner" aria-hidden="true"></span>
+          <span class="envelope__letter-peek" aria-hidden="true">
+            <span class="peek-line peek-line--short"></span>
+            <span class="peek-line"></span>
+            <span class="peek-line peek-line--mid"></span>
+          </span>
+          <span class="envelope__flap-side envelope__flap-side--left" aria-hidden="true"></span>
+          <span class="envelope__flap-side envelope__flap-side--right" aria-hidden="true"></span>
+          <span class="envelope__flap-bottom" aria-hidden="true"></span>
+          <span class="envelope__address" aria-hidden="true">
+            <span class="envelope__address-label">For</span>
+            <span class="envelope__address-name" id="heroRecipient">My Love</span>
+          </span>
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-seal__rim">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 20.6c-.4 0-.8-.15-1.1-.43C6.1 15.84 3 12.92 3 9.2 3 6.32 5.24 4 8.05 4c1.62 0 3.16.78 3.95 2.02C12.79 4.78 14.33 4 15.95 4 18.76 4 21 6.32 21 9.2c0 3.72-3.1 6.64-7.9 10.97-.3.28-.7.43-1.1.43z" />
+              </svg>
+            </span>
+          </span>
+          <span class="envelope__flap-top" aria-hidden="true">
+            <span class="envelope__flap-top-face envelope__flap-top-face--outer"></span>
+            <span class="envelope__flap-top-face envelope__flap-top-face--inner"></span>
+          </span>
+        </button>
+
+        <div class="seal-wreath" data-peony="wreath" aria-hidden="true"></div>
+        <div class="envelope-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Personal subtitle directly beneath the envelope -->
+      <p class="hero-subtitle" id="heroSubtitle">For my bebiii</p>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <p class="hero-hint" id="heroHint">You have a letter!</p>
+      <button type="button" class="pill-btn pill-btn--primary" id="heroOpenBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8l-9 6-9-6" />
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+        </svg>
+        <span id="heroOpenText">Open Me</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 2: INTERACTIVE 4-ENVELOPE "CHOOSE ONE" GRID
+       Matches reference 0:03–0:27: 2x2 grid of sealed envelopes, centered
+       "Choose One" title, scalloped lace heart note cards + mini envelopes
+       ======================================================================== -->
+  <section class="scene scene--choose" id="sceneChoose" aria-label="Choose an envelope" aria-hidden="true">
+    <div class="peony-slot peony-slot--choose-tr" data-peony="corner" aria-hidden="true"></div>
+    <div class="peony-slot peony-slot--choose-bl" data-peony="corner" aria-hidden="true"></div>
+
+    <div class="choose-layout">
+      <!-- Centered "Choose One" Title -->
+      <div class="choose-title-wrap" id="chooseTitleWrap">
+        <h2 class="choose-title" id="chooseTitle">Choose One</h2>
+        <p class="choose-progress" id="chooseProgress">Tap any sealed envelope to unfold a note</p>
+      </div>
+
+      <!-- 2x2 Symmetrical Grid -->
+      <div class="envelope-grid" id="envelopeGrid">
+        <!-- Populated dynamically from LETTER_CONFIG.notes -->
+      </div>
+    </div>
+
+    <!-- Bottom-Right Vintage Controls (CONTINUE / NEXT) -->
+    <div class="scene-actions scene-actions--choose">
+      <button type="button" class="pill-btn pill-btn--vintage" id="continueNoteBtn" hidden>
+        CONTINUE
+      </button>
+      <button type="button" class="pill-btn pill-btn--primary" id="toLetterBtn">
+        <span>NEXT</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="M13 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 3: SCROLLABLE SCRAPBOOK LONG LOVE LETTER
+       Matches reference 0:28–0:36: lace top trim, floral swag, banner title,
+       Polaroid collage + oval gilded frame + ribbon bouquet, scalloped lace
+       letter paper with typewriter text, calligraphic sign-off, wainscoting
+       ======================================================================== -->
+  <section class="scene scene--letter" id="sceneLetter" aria-label="Love letter" aria-hidden="true">
+    <div class="letter-page-scroll" id="letterPageScroll">
+      <!-- Top White Scalloped Lace Trim Border -->
+      <div class="lace-trim lace-trim--top" aria-hidden="true"></div>
+
+      <!-- Inner Scrapbook Canvas -->
+      <div class="scrapbook-canvas">
+        <!-- Hanging Floral Peony & Pearl Swag Centerpiece -->
+        <div class="letter-banner-wrap">
+          <div class="peony-swag" aria-hidden="true">
+            <span class="pearl-drop pearl-drop--l"></span>
+            <span class="pearl-drop pearl-drop--c"></span>
+            <span class="pearl-drop pearl-drop--r"></span>
+            <div class="peony-slot peony-slot--letter-swag" data-peony="bouquet"></div>
+          </div>
+          <h2 class="letter-banner-title" id="letterBannerTitle">Happy New Year</h2>
+          <p class="letter-banner-date" id="letterDateLabel">December 29, 2026</p>
+        </div>
+
+        <!-- Collage Row Overlapping Top of Letter Paper -->
+        <div class="collage-row" id="collageRow">
+          <!-- Left: Tilted Polaroid Stack + Sealed Stamp Envelope -->
+          <div class="collage-left">
+            <div class="polaroid polaroid--one" id="polaroidLeft1">
+              <div class="polaroid__photo"></div>
+              <span class="polaroid__cap">Sweet Moments</span>
+            </div>
+            <div class="polaroid polaroid--two" id="polaroidLeft2">
+              <div class="polaroid__photo"></div>
+              <span class="polaroid__cap">Always You</span>
+            </div>
+            <div class="mini-stamp-envelope" aria-hidden="true">
+              <span class="mini-stamp-envelope__flap"></span>
+              <span class="mini-stamp-envelope__seal"></span>
+            </div>
+          </div>
+
+          <!-- Center: Ornate Oval Gilded Portrait Frame -->
+          <div class="oval-frame-wrap">
+            <div class="peony-slot peony-slot--frame-peony" data-peony="sprig" aria-hidden="true"></div>
+            <div class="oval-frame" id="portraitFrame">
+              <div class="oval-frame__inner" id="portraitFrameInner"></div>
+            </div>
+          </div>
+
+          <!-- Right: Clipboard Bouquet Card with Satin Dusty-Rose Ribbon Bow -->
+          <div class="collage-right">
+            <div class="clipboard-card">
+              <span class="clipboard-clip" aria-hidden="true"></span>
+              <div class="clipboard-card__sheet">
+                <div class="clipboard-card__photo" id="clipboardPhoto" role="img" aria-label="A favorite memory together"></div>
+                <span class="clipboard-card__label" id="bouquetCaption">For You</span>
+              </div>
+              <!-- Dusty-Rose Satin Ribbon Bow -->
+              <svg class="satin-bow" viewBox="0 0 120 76" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#df869c" />
+                    <stop offset="52%" stop-color="#b85770" />
+                    <stop offset="100%" stop-color="#963b54" />
+                  </linearGradient>
+                  <linearGradient id="bowLight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f2a9ba" />
+                    <stop offset="100%" stop-color="#b85770" />
+                  </linearGradient>
+                </defs>
+                <path d="M52 38 C36 52 24 68 18 74 L32 69 L39 74 C43 60 50 48 56 42 Z" fill="url(#bowGrad)" />
+                <path d="M68 38 C84 52 96 68 102 74 L88 69 L81 74 C77 60 70 48 64 42 Z" fill="url(#bowGrad)" />
+                <path d="M58 32 C34 8 6 12 12 36 C16 50 42 46 58 36 Z" fill="url(#bowLight)" />
+                <path d="M62 32 C86 8 114 12 108 36 C104 50 78 46 62 36 Z" fill="url(#bowLight)" />
+                <ellipse cx="60" cy="34" rx="11" ry="9" fill="#9c3f58" />
+                <path d="M52 31 Q60 26 68 31" fill="none" stroke="rgba(255,230,235,0.45)" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalloped Lace-Bordered Ivory Letter Sheet -->
+        <article class="lace-letter" id="laceLetter" tabindex="-1">
+          <div class="peony-slot peony-slot--paper-bl" data-peony="corner" aria-hidden="true"></div>
+          <div class="peony-slot peony-slot--paper-tr" data-peony="corner" aria-hidden="true"></div>
+
+          <div class="lace-letter__inner">
+            <div class="letter-heart-crest" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 20.6c-.4 0-.8-.15-1.1-.43C6.1 15.84 3 12.92 3 9.2 3 6.32 5.24 4 8.05 4c1.62 0 3.16.78 3.95 2.02C12.79 4.78 14.33 4 15.95 4 18.76 4 21 6.32 21 9.2c0 3.72-3.1 6.64-7.9 10.97-.3.28-.7.43-1.1.43z" />
+              </svg>
+            </div>
+
+            <div class="letter-typed-wrap" id="letterTypedWrap" aria-live="off">
+              <p class="letter-salutation" id="mainSalutation"></p>
+              <div class="letter-body" id="mainLetterBody"></div>
+              <p class="letter-closing" id="mainLetterClosing"></p>
+              <p class="letter-signature" id="mainLetterSignature"></p>
+              <p class="letter-ps" id="mainLetterPs"></p>
+            </div>
+            <div class="sr-only" id="srMainLetter"></div>
+
+            <div class="letter-inline-controls">
+              <button type="button" class="text-link-btn" id="skipMainBtn" hidden>Show full letter</button>
+              <button type="button" class="text-link-btn" id="replayMainBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Read Again</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Vintage Cream Wainscoting Trim Footer -->
+      <footer class="wainscot-footer">
+        <div class="wainscot-panels" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="wainscot-actions">
+          <button type="button" class="pill-btn pill-btn--vintage" id="backToChooseBtn">
+            BACK
+          </button>
+          <button type="button" class="pill-btn pill-btn--primary" id="toFinaleBtn">
+            <span>NEXT</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 4: HEART LOCKET KEEPSAKE FINALE
+       Matches reference 0:37–0:42: open double heart locket with clasp,
+       receipt card, Polaroid strip, vinyl disc, mini music player, "THE END"
+       ======================================================================== -->
+  <section class="scene scene--finale" id="sceneFinale" aria-label="Keepsake finale" aria-hidden="true">
+    <div class="peony-slot peony-slot--finale-tl" data-peony="corner" aria-hidden="true"></div>
+    <div class="peony-slot peony-slot--finale-br" data-peony="corner" aria-hidden="true"></div>
+
+    <div class="finale-board">
+      <!-- Left Desk Collage -->
+      <div class="finale-col finale-col--left">
+        <div class="receipt-card" aria-label="Favorite moments receipt">
+          <div class="receipt-card__head">
+            <strong id="receiptTitle">OUR MOMENTS</strong>
+            <span id="receiptSubtitle">EDITION 2026</span>
+          </div>
+          <ul class="receipt-card__list" id="receiptList"></ul>
+          <div class="receipt-card__foot">
+            <span>TOTAL</span>
+            <span>FOREVER</span>
+          </div>
+        </div>
+
+        <div class="memories-strip">
+          <span class="memories-strip__tag">MEMORIES</span>
+          <div class="memories-strip__photos">
+            <span class="memories-mini" id="memPhoto1"></span>
+            <span class="memories-mini" id="memPhoto2"></span>
+          </div>
+        </div>
+
+        <h2 class="finale-headline" id="finaleHeadline">
+          Happy New Year<br />Once Again
+        </h2>
+      </div>
+
+      <!-- Center: Open Double Heart Metallic Locket + Heart Clasp -->
+      <div class="finale-center">
+        <div class="locket-assembly" id="locketAssembly">
+          <!-- Spinning Vinyl Record peeking behind right side -->
+          <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+            <div class="vinyl-disc__label">
+              <span>♡</span>
+            </div>
+          </div>
+
+          <div class="locket-hinge-wrap">
+            <!-- Left Heart Locket -->
+            <div class="locket-half locket-half--left">
+              <div class="locket-bezel">
+                <div class="locket-photo" id="locketPhotoLeft"></div>
+              </div>
+            </div>
+            <!-- Right Heart Locket -->
+            <div class="locket-half locket-half--right">
+              <div class="locket-bezel">
+                <div class="locket-photo" id="locketPhotoRight"></div>
+              </div>
+            </div>
+            <!-- Center Heart Wax/Chocolate Clasp -->
+            <div class="locket-clasp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor">
+                <path d="M12 20.6c-.4 0-.8-.15-1.1-.43C6.1 15.84 3 12.92 3 9.2 3 6.32 5.24 4 8.05 4c1.62 0 3.16.78 3.95 2.02C12.79 4.78 14.33 4 15.95 4 18.76 4 21 6.32 21 9.2c0 3.72-3.1 6.64-7.9 10.97-.3.28-.7.43-1.1.43z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Mini Music Player Bar -->
+        <div class="mini-player">
+          <button
+            type="button"
+            class="mini-player__btn"
+            id="miniPlayBtn"
+            aria-label="Play or pause song"
+            aria-pressed="false"
+          >
+            <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          </button>
+          <div class="mini-player__meta">
+            <span class="mini-player__title" id="miniTrackTitle">Our Song</span>
+            <span class="mini-player__artist" id="miniTrackArtist">Add audio file in script.js</span>
+          </div>
+          <span class="mini-player__status" id="miniPlayerStatus">OFF</span>
+        </div>
+      </div>
+
+      <!-- Right Desk Collage -->
+      <div class="finale-col finale-col--right">
+        <div class="stamp-card">
+          <div class="peony-slot peony-slot--stamp" data-peony="sprig" aria-hidden="true"></div>
+          <span class="stamp-card__mark">KEEPSAKE</span>
+        </div>
+
+        <div class="vow-card">
+          <span class="vow-card__script">With Love</span>
+          <p class="vow-card__text" id="finaleQuote">
+            Every chapter with you is my favorite one to keep.
+          </p>
+          <span class="vow-card__sign" id="finaleSender">Yours Always</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finale Controls (THE END replays to Scene 1) -->
+    <div class="scene-actions scene-actions--finale">
+      <button type="button" class="pill-btn pill-btn--vintage" id="backToLetterBtn">
+        CLOSE &amp; RE-READ
+      </button>
+      <button type="button" class="pill-btn pill-btn--primary" id="theEndBtn">
+        THE END
+      </button>
+    </div>
+  </section>
+
+  <!-- Background Music (plays on open, with graceful first-interaction fallback for browser autoplay policies) -->
+  <audio id="bgMusic" loop preload="auto" autoplay></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

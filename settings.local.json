@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check script.js)",
+      "Bash(\"C:/WINDOWS/system32/convert\" \"flowers/images \\(1\\).jpg\" \"flowers/images \\(1\\).png\")",
+      "Bash(\"C:/WINDOWS/system32/convert\" '\"flowers/images \\(1\\).jpg\"' '\"flowers/images \\(1\\).png\"')"
+    ]
+  }
+}
